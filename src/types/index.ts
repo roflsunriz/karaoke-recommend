@@ -60,7 +60,7 @@ export interface RecommendHistory {
 // アプリケーション設定の型
 export interface AppSettings {
   preventDuplicates: boolean;
-  initialSource: 'all' | 'unproposed';
+  initialSource: "all" | "unproposed";
   displayCount: 1 | 3;
 }
 
@@ -76,11 +76,11 @@ export interface AppState {
 
 // アクション型
 export type AppAction =
-  | { type: 'LOAD_SONGS'; payload: Song[] }
-  | { type: 'SET_FILTERED_SONGS'; payload: Song[] }
-  | { type: 'SET_RECOMMENDATION'; payload: DisplaySong[] }
-  | { type: 'LOAD_HISTORY'; payload: RecommendHistory[] }
-  | { type: 'ADD_TO_HISTORY'; payload: DisplaySong }
-  | { type: 'CLEAR_HISTORY' }
-  | { type: 'REMOVE_FROM_HISTORY'; payload: string }
-  | { type: 'UPDATE_SETTINGS'; payload: Partial<AppSettings> }; 
+  | { type: "LOAD_SONGS"; payload: Song[] }
+  | { type: "SET_FILTERED_SONGS"; payload: Song[] }
+  | { type: "SET_RECOMMENDATION"; payload: DisplaySong[] }
+  | { type: "LOAD_HISTORY"; payload: RecommendHistory[] }
+  | { type: "ADD_TO_HISTORY"; payload: DisplaySong }
+  | { type: "CLEAR_HISTORY" }
+  | { type: "REMOVE_FROM_HISTORY"; payload: string }
+  | { type: "UPDATE_SETTINGS"; payload: Partial<AppSettings> };

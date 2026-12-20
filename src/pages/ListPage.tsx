@@ -1,29 +1,32 @@
-import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router';
-import { useApp } from '../context/AppContext';
-import Icon from '../components/common/Icon';
+import { useState, useMemo } from "react";
+import { useNavigate } from "react-router";
+import { useApp } from "../context/AppContext";
+import Icon from "../components/common/Icon";
 
 const ListPage = () => {
   const navigate = useNavigate();
   const { state, dispatch } = useApp();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedSongs, setSelectedSongs] = useState<Set<string>>(new Set());
-  const [sortBy, setSortBy] = useState<'trackName' | 'artistName' | 'albumName'>('trackName');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [sortBy, setSortBy] = useState<
+    "trackName" | "artistName" | "albumName"
+  >("trackName");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   // フィルタリングとソート
   const filteredAndSortedSongs = useMemo(() => {
-    const filtered = state.songs.filter(song => 
-      song.trackName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      song.artistName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      song.albumName.toLowerCase().includes(searchTerm.toLowerCase())
+    const filtered = state.songs.filter(
+      (song) =>
+        song.trackName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        song.artistName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        song.albumName.toLowerCase().includes(searchTerm.toLowerCase()),
     );
 
     filtered.sort((a, b) => {
       const aValue = a[sortBy].toLowerCase();
       const bValue = b[sortBy].toLowerCase();
-      
-      if (sortOrder === 'asc') {
+
+      if (sortOrder === "asc") {
         return aValue.localeCompare(bValue);
       } else {
         return bValue.localeCompare(aValue);
@@ -38,7 +41,9 @@ const ListPage = () => {
     if (selectedSongs.size === filteredAndSortedSongs.length) {
       setSelectedSongs(new Set());
     } else {
-      setSelectedSongs(new Set(filteredAndSortedSongs.map(song => song.trackUri)));
+      setSelectedSongs(
+        new Set(filteredAndSortedSongs.map((song) => song.trackUri)),
+      );
     }
   };
 
@@ -57,15 +62,15 @@ const ListPage = () => {
   const handleGoToRecommend = () => {
     if (selectedSongs.size > 0) {
       // 選択された曲のみをフィルタリング
-      const selectedSongData = state.songs.filter(song => 
-        selectedSongs.has(song.trackUri)
+      const selectedSongData = state.songs.filter((song) =>
+        selectedSongs.has(song.trackUri),
       );
-      dispatch({ type: 'SET_FILTERED_SONGS', payload: selectedSongData });
+      dispatch({ type: "SET_FILTERED_SONGS", payload: selectedSongData });
     } else {
       // 何も選択されていない場合は全曲を対象
-      dispatch({ type: 'SET_FILTERED_SONGS', payload: filteredAndSortedSongs });
+      dispatch({ type: "SET_FILTERED_SONGS", payload: filteredAndSortedSongs });
     }
-    navigate('/recommend');
+    navigate("/recommend");
   };
 
   // データが読み込まれていない場合の処理
@@ -83,7 +88,7 @@ const ListPage = () => {
             先にJSONファイルをインポートしてください。
           </p>
           <button
-            onClick={() => navigate('/import')}
+            onClick={() => navigate("/import")}
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg"
           >
             インポートページへ
@@ -162,10 +167,13 @@ const ListPage = () => {
             onClick={handleSelectAll}
             className="text-blue-600 hover:text-blue-800 font-medium"
           >
-            {selectedSongs.size === filteredAndSortedSongs.length ? '全解除' : '全選択'}
+            {selectedSongs.size === filteredAndSortedSongs.length
+              ? "全解除"
+              : "全選択"}
           </button>
           <span className="text-sm text-gray-600">
-            {selectedSongs.size}曲選択中 / 表示中{filteredAndSortedSongs.length}曲
+            {selectedSongs.size}曲選択中 / 表示中{filteredAndSortedSongs.length}
+            曲
           </span>
         </div>
 
@@ -203,10 +211,10 @@ const ListPage = () => {
             </thead>
             <tbody className="divide-y divide-gray-200">
               {filteredAndSortedSongs.map((song) => (
-                <tr 
+                <tr
                   key={song.trackUri}
                   className={`hover:bg-gray-50 ${
-                    selectedSongs.has(song.trackUri) ? 'bg-blue-50' : ''
+                    selectedSongs.has(song.trackUri) ? "bg-blue-50" : ""
                   }`}
                 >
                   <td className="px-4 py-3">
@@ -222,12 +230,8 @@ const ListPage = () => {
                       {song.trackName}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-gray-700">
-                    {song.artistName}
-                  </td>
-                  <td className="px-4 py-3 text-gray-700">
-                    {song.albumName}
-                  </td>
+                  <td className="px-4 py-3 text-gray-700">{song.artistName}</td>
+                  <td className="px-4 py-3 text-gray-700">{song.albumName}</td>
                   <td className="px-4 py-3 text-gray-500">
                     {song.trackDuration}
                   </td>

@@ -1,7 +1,7 @@
-import React from 'react';
-import Icon from './Icon';
+import React from "react";
+import Icon from "./Icon";
 
-export type MergeMode = 'replace' | 'merge1' | 'merge2';
+export type MergeMode = "replace" | "merge1" | "merge2";
 
 interface DataMergeModalProps {
   isOpen: boolean;
@@ -51,8 +51,13 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
             <span className="font-semibold text-blue-800">現在の状況</span>
           </div>
           <div className="text-blue-700 space-y-1">
-            <p>• データベースに保存されている曲数: <strong>{existingCount}曲</strong></p>
-            <p>• 新しくアップロードされた曲数: <strong>{newCount}曲</strong></p>
+            <p>
+              • データベースに保存されている曲数:{" "}
+              <strong>{existingCount}曲</strong>
+            </p>
+            <p>
+              • 新しくアップロードされた曲数: <strong>{newCount}曲</strong>
+            </p>
           </div>
         </div>
 
@@ -65,13 +70,13 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
           {/* 完全置き換え */}
           <div className="border border-gray-200 rounded-lg p-4 hover:border-red-300 transition-colors">
             <button
-              onClick={() => handleConfirm('replace')}
+              onClick={() => handleConfirm("replace")}
               className="w-full text-left"
             >
               <div className="flex items-start gap-3">
-                                 <div className="mt-1">
-                   <Icon name="refresh" color="error" size="small" />
-                 </div>
+                <div className="mt-1">
+                  <Icon name="refresh" color="error" size="small" />
+                </div>
                 <div>
                   <h4 className="font-semibold text-red-700 mb-2">
                     完全に置き換える
@@ -90,7 +95,7 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
           {/* マージ1 */}
           <div className="border border-gray-200 rounded-lg p-4 hover:border-green-300 transition-colors">
             <button
-              onClick={() => handleConfirm('merge1')}
+              onClick={() => handleConfirm("merge1")}
               className="w-full text-left"
             >
               <div className="flex items-start gap-3">
@@ -106,7 +111,8 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
                     削除された曲はデータベースに残ります。
                   </p>
                   <div className="text-xs text-gray-500">
-                    結果: 最大{existingCount + newCount}曲になります（重複を除く）
+                    結果: 最大{existingCount + newCount}
+                    曲になります（重複を除く）
                   </div>
                 </div>
               </div>
@@ -116,7 +122,7 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
           {/* マージ2 */}
           <div className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
             <button
-              onClick={() => handleConfirm('merge2')}
+              onClick={() => handleConfirm("merge2")}
               className="w-full text-left"
             >
               <div className="flex items-start gap-3">
@@ -132,7 +138,8 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
                     新しい曲は追加されます。
                   </p>
                   <div className="text-xs text-gray-500">
-                    結果: {newCount}曲になります（既存データの一部は削除される可能性があります）
+                    結果: {newCount}
+                    曲になります（既存データの一部は削除される可能性があります）
                   </div>
                 </div>
               </div>
@@ -154,4 +161,4 @@ const DataMergeModal: React.FC<DataMergeModalProps> = ({
   );
 };
 
-export default DataMergeModal; 
+export default DataMergeModal;

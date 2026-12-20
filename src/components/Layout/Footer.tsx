@@ -1,4 +1,4 @@
-import Icon from '../common/Icon';
+import Icon from "../common/Icon";
 
 const Footer = () => {
   return (
@@ -6,7 +6,8 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
           <div className="text-sm text-gray-400">
-            © roflsunriz - 2025 カラオケオートレコメンド - ローカルデータのみ使用
+            © roflsunriz - 2025 カラオケオートレコメンド -
+            ローカルデータのみ使用
           </div>
           <div className="flex items-center space-x-4 text-sm text-gray-400">
             <span className="flex items-center gap-1">
@@ -28,4 +29,4 @@ const Footer = () => {
   );
 };
 
-export default Footer; 
+export default Footer;

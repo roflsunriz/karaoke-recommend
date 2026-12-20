@@ -3,15 +3,15 @@
  * メインアプリケーションコンポーネント
  */
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
-import { AppProvider } from './context/AppContext';
-import Header from './components/Layout/Header';
-import Footer from './components/Layout/Footer';
-import ImportPage from './pages/ImportPage';
-import ListPage from './pages/ListPage';
-import RecommendPage from './pages/RecommendPage';
-import HistoryPage from './pages/HistoryPage';
-import SettingsPage from './pages/SettingsPage';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { AppProvider } from "./context/AppContext";
+import Header from "./components/Layout/Header";
+import Footer from "./components/Layout/Footer";
+import ImportPage from "./pages/ImportPage";
+import ListPage from "./pages/ListPage";
+import RecommendPage from "./pages/RecommendPage";
+import HistoryPage from "./pages/HistoryPage";
+import SettingsPage from "./pages/SettingsPage";
 
 function App() {
   return (

@@ -1,5 +1,10 @@
 # 検証手順
 
+## 2026-12-20: TypeScript 7.1・Bun 1.5への移行
+
+- Bun 1.5.0でTypeScript 7.1.2、native lint／format、型検査、React renderer test、本番build、依存監査を実行し、すべて成功した。Vite 8.4.4とReact Router 8.5.5で脆弱性0件を確認した。
+- ブラウザーでの実UI操作とGitHub Pages公開後の表示は今回実施していない。
+
 ## 2026-11-10: README本文と配布情報の整備
 
 - Git履歴の移動前後と現在のREADMEを比較し、移動案内・競合マーカー・新たなコードフェンス不整合が残っていないことを確認した。復元で追加された相対リンクの参照先とアンカーを確認した。

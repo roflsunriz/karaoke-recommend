@@ -1,8 +1,25 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import type { ReactNode } from 'react';
-import type { AppState, AppAction, Song, DisplaySong, AppSettings } from '../types';
-import { getAllSongs, saveSongs, mergeSongs, getSongsCount, getAllHistory, saveHistoryItem, deleteHistoryItem, clearAllHistory, saveSettings, loadSettings } from '../utils/indexedDB';
-import type { MergeMode } from '../components/common/DataMergeModal';
+import React, { createContext, useContext, useReducer, useEffect } from "react";
+import type { ReactNode } from "react";
+import type {
+  AppState,
+  AppAction,
+  Song,
+  DisplaySong,
+  AppSettings,
+} from "../types";
+import {
+  getAllSongs,
+  saveSongs,
+  mergeSongs,
+  getSongsCount,
+  getAllHistory,
+  saveHistoryItem,
+  deleteHistoryItem,
+  clearAllHistory,
+  saveSettings,
+  loadSettings,
+} from "../utils/indexedDB";
+import type { MergeMode } from "../components/common/DataMergeModal";
 
 // 初期状態
 const initialState: AppState = {
@@ -12,7 +29,7 @@ const initialState: AppState = {
   history: [],
   settings: {
     preventDuplicates: true,
-    initialSource: 'all',
+    initialSource: "all",
     displayCount: 1,
   },
   isDataLoaded: false,
@@ -21,33 +38,33 @@ const initialState: AppState = {
 // リデューサー関数
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
-    case 'LOAD_SONGS':
+    case "LOAD_SONGS":
       return {
         ...state,
         songs: action.payload,
         filteredSongs: action.payload,
         isDataLoaded: true,
       };
-    
-    case 'SET_FILTERED_SONGS':
+
+    case "SET_FILTERED_SONGS":
       return {
         ...state,
         filteredSongs: action.payload,
       };
-    
-    case 'SET_RECOMMENDATION':
+
+    case "SET_RECOMMENDATION":
       return {
         ...state,
         currentRecommendation: action.payload,
       };
-    
-    case 'LOAD_HISTORY':
+
+    case "LOAD_HISTORY":
       return {
         ...state,
         history: action.payload,
       };
-    
-    case 'ADD_TO_HISTORY': {
+
+    case "ADD_TO_HISTORY": {
       const newHistoryItem = {
         id: Date.now().toString(),
         song: action.payload,
@@ -58,25 +75,25 @@ function appReducer(state: AppState, action: AppAction): AppState {
         history: [newHistoryItem, ...state.history],
       };
     }
-    
-    case 'CLEAR_HISTORY':
+
+    case "CLEAR_HISTORY":
       return {
         ...state,
         history: [],
       };
-    
-    case 'REMOVE_FROM_HISTORY':
+
+    case "REMOVE_FROM_HISTORY":
       return {
         ...state,
-        history: state.history.filter(item => item.id !== action.payload),
+        history: state.history.filter((item) => item.id !== action.payload),
       };
-    
-    case 'UPDATE_SETTINGS':
+
+    case "UPDATE_SETTINGS":
       return {
         ...state,
         settings: { ...state.settings, ...action.payload },
       };
-    
+
     default:
       return state;
   }
@@ -114,7 +131,7 @@ export function AppProvider({ children }: AppProviderProps) {
 
   // 曲データを読み込む（メモリのみ）
   const loadSongs = (songs: Song[]) => {
-    dispatch({ type: 'LOAD_SONGS', payload: songs });
+    dispatch({ type: "LOAD_SONGS", payload: songs });
   };
 
   // IndexedDBから曲データを読み込む
@@ -122,10 +139,10 @@ export function AppProvider({ children }: AppProviderProps) {
     try {
       const songs = await getAllSongs();
       if (songs.length > 0) {
-        dispatch({ type: 'LOAD_SONGS', payload: songs });
+        dispatch({ type: "LOAD_SONGS", payload: songs });
       }
     } catch (error) {
-      console.error('データベースからの読み込みエラー:', error);
+      console.error("データベースからの読み込みエラー:", error);
     }
   };
 
@@ -133,26 +150,29 @@ export function AppProvider({ children }: AppProviderProps) {
   const saveSongsToDB = async (songs: Song[]): Promise<void> => {
     try {
       await saveSongs(songs);
-      dispatch({ type: 'LOAD_SONGS', payload: songs });
+      dispatch({ type: "LOAD_SONGS", payload: songs });
     } catch (error) {
-      console.error('データベースへの保存エラー:', error);
+      console.error("データベースへの保存エラー:", error);
       throw error;
     }
   };
 
   // 曲データをマージしてIndexedDBに保存
-  const mergeSongsToDB = async (songs: Song[], mode: MergeMode): Promise<void> => {
+  const mergeSongsToDB = async (
+    songs: Song[],
+    mode: MergeMode,
+  ): Promise<void> => {
     try {
-      if (mode === 'replace') {
+      if (mode === "replace") {
         await saveSongs(songs);
-        dispatch({ type: 'LOAD_SONGS', payload: songs });
+        dispatch({ type: "LOAD_SONGS", payload: songs });
       } else {
         await mergeSongs(songs, mode);
         const updatedSongs = await getAllSongs();
-        dispatch({ type: 'LOAD_SONGS', payload: updatedSongs });
+        dispatch({ type: "LOAD_SONGS", payload: updatedSongs });
       }
     } catch (error) {
-      console.error('データベースのマージエラー:', error);
+      console.error("データベースのマージエラー:", error);
       throw error;
     }
   };
@@ -162,7 +182,7 @@ export function AppProvider({ children }: AppProviderProps) {
     try {
       return await getSongsCount();
     } catch (error) {
-      console.error('データ件数取得エラー:', error);
+      console.error("データ件数取得エラー:", error);
       return 0;
     }
   };
@@ -173,10 +193,10 @@ export function AppProvider({ children }: AppProviderProps) {
       const history = await getAllHistory();
       if (history.length > 0) {
         // 履歴をロード（個別にdispatchする代わりに一括で設定）
-        dispatch({ type: 'LOAD_HISTORY', payload: history });
+        dispatch({ type: "LOAD_HISTORY", payload: history });
       }
     } catch (error) {
-      console.error('履歴データベースからの読み込みエラー:', error);
+      console.error("履歴データベースからの読み込みエラー:", error);
     }
   };
 
@@ -187,14 +207,14 @@ export function AppProvider({ children }: AppProviderProps) {
       song,
       recommendedAt: new Date(),
     };
-    
+
     try {
       await saveHistoryItem(newHistoryItem);
-      dispatch({ type: 'ADD_TO_HISTORY', payload: song });
+      dispatch({ type: "ADD_TO_HISTORY", payload: song });
     } catch (error) {
-      console.error('履歴保存エラー:', error);
+      console.error("履歴保存エラー:", error);
       // DBへの保存に失敗してもメモリには追加
-      dispatch({ type: 'ADD_TO_HISTORY', payload: song });
+      dispatch({ type: "ADD_TO_HISTORY", payload: song });
     }
   };
 
@@ -202,11 +222,11 @@ export function AppProvider({ children }: AppProviderProps) {
   const removeHistoryAndSave = async (historyId: string): Promise<void> => {
     try {
       await deleteHistoryItem(historyId);
-      dispatch({ type: 'REMOVE_FROM_HISTORY', payload: historyId });
+      dispatch({ type: "REMOVE_FROM_HISTORY", payload: historyId });
     } catch (error) {
-      console.error('履歴削除エラー:', error);
+      console.error("履歴削除エラー:", error);
       // DBからの削除に失敗してもメモリからは削除
-      dispatch({ type: 'REMOVE_FROM_HISTORY', payload: historyId });
+      dispatch({ type: "REMOVE_FROM_HISTORY", payload: historyId });
     }
   };
 
@@ -214,11 +234,11 @@ export function AppProvider({ children }: AppProviderProps) {
   const clearHistoryAndSave = async (): Promise<void> => {
     try {
       await clearAllHistory();
-      dispatch({ type: 'CLEAR_HISTORY' });
+      dispatch({ type: "CLEAR_HISTORY" });
     } catch (error) {
-      console.error('履歴全削除エラー:', error);
+      console.error("履歴全削除エラー:", error);
       // DBからの削除に失敗してもメモリからは削除
-      dispatch({ type: 'CLEAR_HISTORY' });
+      dispatch({ type: "CLEAR_HISTORY" });
     }
   };
 
@@ -227,23 +247,25 @@ export function AppProvider({ children }: AppProviderProps) {
     try {
       const settings = await loadSettings();
       if (settings) {
-        dispatch({ type: 'UPDATE_SETTINGS', payload: settings });
+        dispatch({ type: "UPDATE_SETTINGS", payload: settings });
       }
     } catch (error) {
-      console.error('設定データベースからの読み込みエラー:', error);
+      console.error("設定データベースからの読み込みエラー:", error);
     }
   };
 
   // 設定を更新してIndexedDBに保存
-  const updateSettingsAndSave = async (settings: Partial<AppSettings>): Promise<void> => {
+  const updateSettingsAndSave = async (
+    settings: Partial<AppSettings>,
+  ): Promise<void> => {
     try {
       const newSettings = { ...state.settings, ...settings };
       await saveSettings(newSettings);
-      dispatch({ type: 'UPDATE_SETTINGS', payload: settings });
+      dispatch({ type: "UPDATE_SETTINGS", payload: settings });
     } catch (error) {
-      console.error('設定保存エラー:', error);
+      console.error("設定保存エラー:", error);
       // DBへの保存に失敗してもメモリには更新
-      dispatch({ type: 'UPDATE_SETTINGS', payload: settings });
+      dispatch({ type: "UPDATE_SETTINGS", payload: settings });
     }
   };
 
@@ -274,9 +296,9 @@ export function AppProvider({ children }: AppProviderProps) {
 
     // 重複防止が有効な場合、履歴にある曲を除外
     if (state.settings.preventDuplicates) {
-      const historyIds = state.history.map(h => h.song.id);
-      availableSongs = state.filteredSongs.filter(song => 
-        !historyIds.includes(song.trackUri)
+      const historyIds = state.history.map((h) => h.song.id);
+      availableSongs = state.filteredSongs.filter(
+        (song) => !historyIds.includes(song.trackUri),
       );
     }
 
@@ -286,31 +308,36 @@ export function AppProvider({ children }: AppProviderProps) {
     }
 
     // 設定に応じた提案数を決定
-    const targetCount = Math.min(state.settings.displayCount, availableSongs.length);
+    const targetCount = Math.min(
+      state.settings.displayCount,
+      availableSongs.length,
+    );
     const recommendations: DisplaySong[] = [];
     const usedSongs = new Set<string>();
 
     // 指定された数の曲をランダム選択
     for (let i = 0; i < targetCount; i++) {
-      const availableForSelection = availableSongs.filter(song => 
-        !usedSongs.has(song.trackUri)
+      const availableForSelection = availableSongs.filter(
+        (song) => !usedSongs.has(song.trackUri),
       );
-      
+
       if (availableForSelection.length === 0) break;
-      
-      const randomIndex = Math.floor(Math.random() * availableForSelection.length);
+
+      const randomIndex = Math.floor(
+        Math.random() * availableForSelection.length,
+      );
       const selectedSong = availableForSelection[randomIndex];
       const displaySong = convertToDisplaySong(selectedSong);
-      
+
       recommendations.push(displaySong);
       usedSongs.add(selectedSong.trackUri);
-      
+
       // 履歴に追加（IndexedDBにも保存）
       await addHistoryAndSave(displaySong);
     }
 
     // 提案をセット
-    dispatch({ type: 'SET_RECOMMENDATION', payload: recommendations });
+    dispatch({ type: "SET_RECOMMENDATION", payload: recommendations });
 
     return recommendations;
   };
@@ -334,18 +361,16 @@ export function AppProvider({ children }: AppProviderProps) {
   };
 
   return (
-    <AppContext.Provider value={contextValue}>
-      {children}
-    </AppContext.Provider>
+    <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>
   );
 }
 
 // Context使用用のカスタムフック
-// eslint-disable-next-line react-refresh/only-export-components
+// eslint-disable-next-line react/only-export-components
 export function useApp(): AppContextType {
   const context = useContext(AppContext);
   if (context === undefined) {
-    throw new Error('useApp must be used within an AppProvider');
+    throw new Error("useApp must be used within an AppProvider");
   }
   return context;
-} 
+}

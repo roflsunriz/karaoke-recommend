@@ -1,20 +1,22 @@
-import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router';
-import { useApp } from '../context/AppContext';
-import Icon from '../components/common/Icon';
-import DataMergeModal, { type MergeMode } from '../components/common/DataMergeModal';
-import type { Song } from '../types';
+import { useState, useRef } from "react";
+import { useNavigate } from "react-router";
+import { useApp } from "../context/AppContext";
+import Icon from "../components/common/Icon";
+import DataMergeModal, {
+  type MergeMode,
+} from "../components/common/DataMergeModal";
+import type { Song } from "../types";
 
 const ImportPage = () => {
   const navigate = useNavigate();
   const { saveSongsToDB, mergeSongsToDB, checkExistingData } = useApp();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   const [dragActive, setDragActive] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  
+
   // モーダル関連の状態
   const [showModal, setShowModal] = useState(false);
   const [pendingSongs, setPendingSongs] = useState<Song[]>([]);
@@ -24,24 +26,28 @@ const ImportPage = () => {
   const handleModeSelect = async (mode: MergeMode) => {
     setLoading(true);
     setError(null);
-    
+
     try {
-      if (mode === 'replace') {
+      if (mode === "replace") {
         await saveSongsToDB(pendingSongs);
         setSuccess(`${pendingSongs.length}曲のデータで完全に置き換えました！`);
       } else {
         await mergeSongsToDB(pendingSongs, mode);
-        const modeText = mode === 'merge1' ? 'マージ1（既存データ保持）' : 'マージ2（削除曲も反映）';
+        const modeText =
+          mode === "merge1"
+            ? "マージ1（既存データ保持）"
+            : "マージ2（削除曲も反映）";
         setSuccess(`${modeText}でデータをマージしました！`);
       }
-      
+
       // 2秒後にListPageに遷移
       setTimeout(() => {
-        navigate('/list');
+        navigate("/list");
       }, 2000);
-      
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'データの保存に失敗しました');
+      setError(
+        err instanceof Error ? err.message : "データの保存に失敗しました",
+      );
     } finally {
       setLoading(false);
       setPendingSongs([]);
@@ -57,28 +63,37 @@ const ImportPage = () => {
     try {
       const text = await file.text();
       const data = JSON.parse(text);
-      
+
       // 配列かどうかチェック
       if (!Array.isArray(data)) {
-        throw new Error('JSONファイルは配列形式である必要があります');
+        throw new Error("JSONファイルは配列形式である必要があります");
       }
 
       // 最低限必要なフィールドがあるかチェック
-      const requiredFields = ['trackName', 'artistName', 'trackDuration', 'trackUri'];
-      const isValidData = data.every((item: unknown) => 
-        typeof item === 'object' && item !== null &&
-        requiredFields.every(field => field in item)
+      const requiredFields = [
+        "trackName",
+        "artistName",
+        "trackDuration",
+        "trackUri",
+      ];
+      const isValidData = data.every(
+        (item: unknown) =>
+          typeof item === "object" &&
+          item !== null &&
+          requiredFields.every((field) => field in item),
       );
 
       if (!isValidData) {
-        throw new Error('必要なフィールド（trackName, artistName, trackDuration, trackUri）が不足しています');
+        throw new Error(
+          "必要なフィールド（trackName, artistName, trackDuration, trackUri）が不足しています",
+        );
       }
 
       const newSongs = data as Song[];
-      
+
       // 既存データをチェック
       const existingDataCount = await checkExistingData();
-      
+
       if (existingDataCount > 0) {
         // 既存データがある場合はモーダルを表示
         setExistingCount(existingDataCount);
@@ -88,15 +103,16 @@ const ImportPage = () => {
         // 既存データがない場合は直接保存
         await saveSongsToDB(newSongs);
         setSuccess(`${newSongs.length}曲のデータを正常に読み込みました！`);
-        
+
         // 2秒後にListPageに遷移
         setTimeout(() => {
-          navigate('/list');
+          navigate("/list");
         }, 2000);
       }
-
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'ファイルの読み込みに失敗しました');
+      setError(
+        err instanceof Error ? err.message : "ファイルの読み込みに失敗しました",
+      );
     } finally {
       setLoading(false);
     }
@@ -114,9 +130,9 @@ const ImportPage = () => {
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (e.type === 'dragenter' || e.type === 'dragover') {
+    if (e.type === "dragenter" || e.type === "dragover") {
       setDragActive(true);
-    } else if (e.type === 'dragleave') {
+    } else if (e.type === "dragleave") {
       setDragActive(false);
     }
   };
@@ -125,12 +141,12 @@ const ImportPage = () => {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
-    
+
     const file = e.dataTransfer.files?.[0];
-    if (file && file.type === 'application/json') {
+    if (file && file.type === "application/json") {
       handleFileLoad(file);
     } else {
-      setError('JSONファイルを選択してください');
+      setError("JSONファイルを選択してください");
     }
   };
 
@@ -150,8 +166,8 @@ const ImportPage = () => {
       <div
         className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors duration-200 ${
           dragActive
-            ? 'border-blue-400 bg-blue-50'
-            : 'border-gray-300 hover:border-gray-400'
+            ? "border-blue-400 bg-blue-50"
+            : "border-gray-300 hover:border-gray-400"
         }`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -159,9 +175,9 @@ const ImportPage = () => {
         onDrop={handleDrop}
       >
         <div className="space-y-4">
-                      <div className="flex justify-center mb-4">
-              <Icon name="folder" color="info" className="text-6xl" />
-            </div>
+          <div className="flex justify-center mb-4">
+            <Icon name="folder" color="info" className="text-6xl" />
+          </div>
           <div>
             <p className="text-lg font-medium text-gray-700 mb-2">
               JSONファイルをドラッグ&ドロップ
@@ -222,10 +238,10 @@ const ImportPage = () => {
 
       {/* 使用方法 */}
       <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
-              <Icon name="list" color="primary" size="small" />
-              使用方法
-            </h3>
+        <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+          <Icon name="list" color="primary" size="small" />
+          使用方法
+        </h3>
         <ol className="list-decimal list-inside space-y-2 text-gray-600">
           <li>SKileyアプリからプレイリストをJSONファイルとしてエクスポート</li>
           <li>エクスポートしたJSONファイルをここにアップロード</li>

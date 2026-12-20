@@ -3,7 +3,7 @@
  * 共通アイコンコンポーネント
  */
 
-import React from 'react';
+import React from "react";
 import {
   MusicNote,
   Mic,
@@ -29,62 +29,69 @@ import {
   Close,
   Add,
   Sync,
-} from '@mui/icons-material';
+} from "@mui/icons-material";
 
 type IconName =
-  | 'music'
-  | 'mic'
-  | 'folder'
-  | 'history'
-  | 'list'
-  | 'settings'
-  | 'dice'
-  | 'back'
-  | 'check'
-  | 'warning'
-  | 'sad'
-  | 'chart'
-  | 'info'
-  | 'delete'
-  | 'time'
-  | 'refresh'
-  | 'lock'
-  | 'bolt'
-  | 'phone'
-  | 'album'
-  | 'calendar'
-  | 'close'
-  | 'plus'
-  | 'sync';
+  | "music"
+  | "mic"
+  | "folder"
+  | "history"
+  | "list"
+  | "settings"
+  | "dice"
+  | "back"
+  | "check"
+  | "warning"
+  | "sad"
+  | "chart"
+  | "info"
+  | "delete"
+  | "time"
+  | "refresh"
+  | "lock"
+  | "bolt"
+  | "phone"
+  | "album"
+  | "calendar"
+  | "close"
+  | "plus"
+  | "sync";
 
 interface IconProps {
   name: IconName;
   className?: string;
-  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'inherit';
-  size?: 'small' | 'medium' | 'large';
+  color?:
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "error"
+    | "info"
+    | "inherit";
+  size?: "small" | "medium" | "large";
 }
 
 const colorMap = {
-  primary: 'text-blue-600',
-  secondary: 'text-purple-600',
-  success: 'text-green-600',
-  warning: 'text-orange-600',
-  error: 'text-red-600',
-  info: 'text-gray-600',
-  inherit: '',
+  primary: "text-blue-600",
+  secondary: "text-purple-600",
+  success: "text-green-600",
+  warning: "text-orange-600",
+  error: "text-red-600",
+  info: "text-gray-600",
+  inherit: "",
 };
 
 const sizeMap = {
-  small: 'text-lg',
-  medium: 'text-2xl',
-  large: 'text-4xl',
+  small: "text-lg",
+  medium: "text-2xl",
+  large: "text-4xl",
 };
 
-const Icon: React.FC<IconProps> = ({ 
-  name, 
-  className = '', 
-  color = 'inherit', 
-  size = 'medium' 
+const Icon: React.FC<IconProps> = ({
+  name,
+  className = "",
+  color = "inherit",
+  size = "medium",
 }) => {
   const iconMap = {
     music: MusicNote,
@@ -116,17 +123,17 @@ const Icon: React.FC<IconProps> = ({
   const IconComponent = iconMap[name];
   const colorClass = colorMap[color];
   const sizeClass = sizeMap[size];
-  
+
   if (!IconComponent) {
     console.warn(`Icon "${name}" not found`);
     return null;
   }
 
   return (
-    <IconComponent 
+    <IconComponent
       className={`${colorClass} ${sizeClass} ${className}`.trim()}
     />
   );
 };
 
-export default Icon; 
+export default Icon;

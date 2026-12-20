@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { useApp } from '../context/AppContext';
-import Icon from '../components/common/Icon';
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useApp } from "../context/AppContext";
+import Icon from "../components/common/Icon";
 
 const HistoryPage = () => {
   const navigate = useNavigate();
   const { state, removeHistoryAndSave, clearHistoryAndSave } = useApp();
-  const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'trackName' | 'artistName'>('newest');
+  const [sortBy, setSortBy] = useState<
+    "newest" | "oldest" | "trackName" | "artistName"
+  >("newest");
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
 
@@ -25,7 +27,7 @@ const HistoryPage = () => {
             先にJSONファイルをインポートしてください。
           </p>
           <button
-            onClick={() => navigate('/import')}
+            onClick={() => navigate("/import")}
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg"
           >
             インポートページへ
@@ -38,13 +40,19 @@ const HistoryPage = () => {
   // ソート済み履歴
   const sortedHistory = [...state.history].sort((a, b) => {
     switch (sortBy) {
-      case 'newest':
-        return new Date(b.recommendedAt).getTime() - new Date(a.recommendedAt).getTime();
-      case 'oldest':
-        return new Date(a.recommendedAt).getTime() - new Date(b.recommendedAt).getTime();
-      case 'trackName':
+      case "newest":
+        return (
+          new Date(b.recommendedAt).getTime() -
+          new Date(a.recommendedAt).getTime()
+        );
+      case "oldest":
+        return (
+          new Date(a.recommendedAt).getTime() -
+          new Date(b.recommendedAt).getTime()
+        );
+      case "trackName":
         return a.song.trackName.localeCompare(b.song.trackName);
-      case 'artistName':
+      case "artistName":
         return a.song.artistName.localeCompare(b.song.artistName);
       default:
         return 0;
@@ -67,7 +75,7 @@ const HistoryPage = () => {
 
   // 全削除処理
   const handleClearAll = () => {
-    setItemToDelete('all');
+    setItemToDelete("all");
     setShowConfirmModal(true);
   };
 
@@ -79,12 +87,12 @@ const HistoryPage = () => {
 
   // 日時フォーマット
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat('ja-JP', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return new Intl.DateTimeFormat("ja-JP", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     }).format(new Date(date));
   };
 
@@ -105,7 +113,12 @@ const HistoryPage = () => {
         <div className="text-center py-12">
           <div className="bg-gray-50 rounded-lg p-8">
             <div className="mb-4 flex justify-center">
-              <Icon name="history" color="info" size="large" className="text-6xl" />
+              <Icon
+                name="history"
+                color="info"
+                size="large"
+                className="text-6xl"
+              />
             </div>
             <h3 className="text-xl font-semibold text-gray-800 mb-2">
               まだ履歴がありません
@@ -114,7 +127,7 @@ const HistoryPage = () => {
               曲を提案してもらうと、ここに履歴が表示されます。
             </p>
             <button
-              onClick={() => navigate('/recommend')}
+              onClick={() => navigate("/recommend")}
               className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2 mx-auto"
             >
               <Icon name="music" color="inherit" size="small" />
@@ -140,14 +153,16 @@ const HistoryPage = () => {
                   <option value="newest">提案日時（新しい順）</option>
                   <option value="oldest">提案日時（古い順）</option>
                   <option value="trackName">曲名（あいうえお順）</option>
-                  <option value="artistName">アーティスト名（あいうえお順）</option>
+                  <option value="artistName">
+                    アーティスト名（あいうえお順）
+                  </option>
                 </select>
               </div>
 
               {/* アクション */}
               <div className="flex space-x-2">
                 <button
-                  onClick={() => navigate('/recommend')}
+                  onClick={() => navigate("/recommend")}
                   className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 flex items-center space-x-1"
                 >
                   <Icon name="music" color="inherit" size="small" />
@@ -168,7 +183,10 @@ const HistoryPage = () => {
           <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
             <div className="divide-y divide-gray-200">
               {sortedHistory.map((item) => (
-                <div key={item.id} className="p-4 hover:bg-gray-50 transition-colors duration-200">
+                <div
+                  key={item.id}
+                  className="p-4 hover:bg-gray-50 transition-colors duration-200"
+                >
                   <div className="flex items-center justify-between">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center space-x-3 mb-2">
@@ -220,15 +238,18 @@ const HistoryPage = () => {
             </div>
             <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
               <div className="text-2xl font-bold text-green-600 mb-1">
-                {new Set(state.history.map(h => h.song.artistName)).size}
+                {new Set(state.history.map((h) => h.song.artistName)).size}
               </div>
               <div className="text-sm text-green-700">アーティスト数</div>
             </div>
             <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 text-center">
               <div className="text-2xl font-bold text-purple-600 mb-1">
-                {state.history.length > 0 
-                  ? Math.round((state.history.length / state.songs.length) * 100)
-                  : 0}%
+                {state.history.length > 0
+                  ? Math.round(
+                      (state.history.length / state.songs.length) * 100,
+                    )
+                  : 0}
+                %
               </div>
               <div className="text-sm text-purple-700">進捗率</div>
             </div>
@@ -245,13 +266,12 @@ const HistoryPage = () => {
                 <Icon name="warning" color="warning" size="large" />
               </div>
               <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                {itemToDelete === 'all' ? '全履歴を削除' : '履歴を削除'}
+                {itemToDelete === "all" ? "全履歴を削除" : "履歴を削除"}
               </h3>
               <p className="text-gray-600">
-                {itemToDelete === 'all' 
-                  ? 'すべての提案履歴を削除しますか？この操作は取り消せません。'
-                  : 'この履歴を削除しますか？この操作は取り消せません。'
-                }
+                {itemToDelete === "all"
+                  ? "すべての提案履歴を削除しますか？この操作は取り消せません。"
+                  : "この履歴を削除しますか？この操作は取り消せません。"}
               </p>
             </div>
             <div className="flex space-x-3">
@@ -262,7 +282,9 @@ const HistoryPage = () => {
                 キャンセル
               </button>
               <button
-                onClick={itemToDelete === 'all' ? confirmClearAll : confirmDelete}
+                onClick={
+                  itemToDelete === "all" ? confirmClearAll : confirmDelete
+                }
                 className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-medium transition-colors duration-200"
               >
                 削除する
